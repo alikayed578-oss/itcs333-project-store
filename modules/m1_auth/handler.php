@@ -87,6 +87,33 @@ if ($method === 'POST' && $rest === '/login') {
     ]);
 }
 
+// adding the me code :
+
+if ($method === 'GET' && $rest === '/me') {
+    if (empty($_SESSION['user_id'])) {
+        send_error(401, 'AUTH_REQUIRED');
+    }
+
+    $stmt = $pdo->prepare('SELECT id, username, is_admin FROM users WHERE id = ?');
+    $stmt->execute([(int) $_SESSION['user_id']]);
+    $user = $stmt->fetch();
+    if ($user === false) {
+        send_error(401, 'AUTH_REQUIRED');
+    }
+
+    send_json(200, [
+        'id' => (int) $user['id'],
+        'username' => $user['username'],
+        'is_admin' => (int) $user['is_admin'],
+    ]);
+}
+
+// adding the logout code :
+if ($method === 'POST' && $rest === '/logout') {
+    $_SESSION = [];
+    session_destroy();
+    send_json(200, ['ok' => true]);
+}
 
 
 send_error(404, 'NOT_FOUND');
