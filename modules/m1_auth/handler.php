@@ -26,6 +26,8 @@ function find_user_by_username(PDO $pdo, string $username): ?array
     return $user;
 }
 
+//adding the register code :
+
 if ($method === 'POST' && $rest === '/register') {
     $body = json_body();
     $username = trim((string) ($body['username'] ?? ''));
@@ -58,5 +60,33 @@ if ($method === 'POST' && $rest === '/register') {
 
     send_json(201, ['id' => $id, 'username' => $username, 'is_admin' => $is_admin]);
 }
+
+// adding the log in code :
+if ($method === 'POST' && $rest === '/login') {
+    $body = json_body();
+    $username = trim((string) ($body['username'] ?? ''));
+    $password = (string) ($body['password'] ?? '');
+
+    $user = find_user_by_username($pdo, $username);
+    if ($user === null) {
+        send_error(401, 'INVALID_CREDENTIALS');
+    }
+    if (!password_verify($password, $user['password_hash'])) {
+        send_error(401, 'INVALID_CREDENTIALS');
+    }
+
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = (int) $user['id'];
+    $_SESSION['username'] = $user['username'];
+
+    send_json(200, [
+        'id' => (int) $user['id'],
+        'username' => $user['username'],
+        'is_admin' => (int) $user['is_admin'],
+        'token' => session_id(),
+    ]);
+}
+
+
 
 send_error(404, 'NOT_FOUND');
