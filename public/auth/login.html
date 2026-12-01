@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Campus Marketplace</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
+    main { padding: 24px; max-width: 400px; }
+    label { display: block; margin-top: 12px; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 16px; }
+    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
+      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Campus Marketplace</h1>
+  </header>
+  <main>
+    <h2>Login</h2>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password">
+
+      <button type="submit">Log in</button>
+    </form>
+    <p id="message"></p>
+    <p>No account yet? <a href="register.html">Register</a></p>
+  </main>
+  <script src="../app.js"></script>
+  <script>
+    'use strict';
+
+    const form = document.getElementById('login-form');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      hideBanner();
+      message.textContent = '';
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      const res = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username, password: password })
+      });
+
+      if (res === null) {
+        return;
+      }
+
+      if (res.status === 200) {
+        const data = await res.json();
+        message.textContent = 'Welcome, ' + data.username + '!';
+        window.location.href = '../index.html';
+      } else if (res.status === 401) {
+        message.textContent = 'Wrong username or password.';
+      } else {
+        message.textContent = 'Something went wrong. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>
