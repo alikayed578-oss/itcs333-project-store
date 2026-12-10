@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Marketplace — Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 24px auto; padding: 0 16px; }
+    h1, h2 { margin-bottom: 12px; }
+    .controls { display: flex; gap: 8px; margin-bottom: 16px; align-items: center; }
+    input[type="number"] { padding: 6px; width: 110px; }
+    button { padding: 6px 12px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    .total { font-weight: bold; font-size: 1.1rem; margin-top: 8px; }
+    .msg { color: #b00020; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Campus Marketplace</h1>
+  <h2>Shopping Cart</h2>
+
+  <div class="controls">
+    <input type="number" id="product-id-input" placeholder="Product ID" min="1">
+    <input type="number" id="qty-input" placeholder="Qty" min="1" value="1">
+    <button id="add-btn" type="button">Add Item</button>
+    <button id="refresh-btn" type="button">Refresh</button>
+  </div>
+
+  <div id="status-msg" class="msg"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Line ID</th>
+        <th>Product ID</th>
+        <th>Unit Price</th>
+        <th>Qty</th>
+        <th>Subtotal</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="cart-body"></tbody>
+  </table>
+
+  <div class="total">Total: $<span id="cart-total">0.00</span></div>
+
+  <script src="/cart/cart.js"></script>
+</body>
+</html>
