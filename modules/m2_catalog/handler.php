@@ -24,10 +24,9 @@ if (!function_exists('m2_list_products')) {
         $sql  = 'SELECT id, category_id, name, price, stock FROM products WHERE 1=1';
         $args = [];
 
-        $catId = param_id(isset($_GET['category_id']) ? (string) $_GET['category_id'] : null);
-        if ($catId !== null) {
+        if (isset($_GET['category_id']) && is_numeric($_GET['category_id'])) {
             $sql   .= ' AND category_id = ?';
-            $args[] = $catId;
+            $args[] = (int) $_GET['category_id'];
         }
 
         $q = isset($_GET['q']) && is_string($_GET['q']) ? trim($_GET['q']) : '';
